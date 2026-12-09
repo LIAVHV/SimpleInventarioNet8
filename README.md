@@ -57,6 +57,7 @@ SimpleInventarioNet8/
 * **Framework:** .NET 8 (ASP.NET Core MVC)
 * **Acceso a Datos:** Entity Framework Core (`ApplicationDbContext`)
 * **Frontend:** Razor Views, HTML5, CSS3, JavaScript (con validación del lado del cliente mediante `_ValidationScriptsPartial.cshtml`)
+* **Docker:** Contenedor
 
 ---
 
@@ -65,17 +66,34 @@ SimpleInventarioNet8/
 1. **Clonar el repositorio o descomprimir el proyecto:**
    Asegúrate de contar con el **SDK de .NET 8** instalado en tu equipo.
 
-2. **Configurar la cadena de conexión:**
-   Abre el archivo `appsettings.json` (o `appsettings.Development.json`) dentro de `SimpleInventarioNet8/` y verifica o actualiza la cadena de conexión hacia tu servidor de base de datos.
+Ejecutar en la terminal
 
-3. **Aplicar migraciones (si aplica):**
-   Ejecuta el siguiente comando en la terminal dentro de la carpeta del proyecto web para crear la base de datos:
-   ```bash
-   dotnet ef database update
-   ```
+```bash
+git clone https://github.com/LIAVHV/SimpleInventarioNet8.git
+```
 
-4. **Ejecutar la aplicación:**
-   Inicia el servidor de desarrollo mediante la CLI de .NET o Visual Studio:
-   ```bash
-   dotnet run --project SimpleInventarioNet8/SimpleInventario.Web.csproj
-   ```
+2. Instalar Docker Desktop
+
+- [Download Docker Desktop](https://www.docker.com/products/docker-desktop/)
+
+- Instalar SQL Server 2019, despues de instalar docker, ejecutar en la terminal
+ 
+```bash
+docker run --name sql2019 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=yourStrong(!)Password" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2019-latest
+```
+
+3. Crear la red "red-inventario" y conectar los dos contenedores sql2019 y SimpleInventario.Web (MVC)
+
+Ejecutar en la terminal
+
+```bash
+docker network create red-inventario
+docker network connect red-inventario sql2019
+docker network connect red-inventario SimpleInventario.Web
+docker network inspect red-inventario
+```
+
+
+3. **Ejecutar la aplicación desde Visual Studio**
+   
+`Container(Dockerfile)`
